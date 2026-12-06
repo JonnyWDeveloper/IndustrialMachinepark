@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101715">
+  <meta name="description" content="A live demo for monitoring and managing an industrial machine park.">
+  <title>Industrial Machinepark</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Industrial Machinepark home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>INDUSTRIAL<span class="brand-light"> / MACHINEPARK</span></span>
+    </a>
+    <a class="source-link" href="https://github.com/JonnyWDeveloper/IndustrialMachinepark" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> OPERATIONS OVERVIEW</p>
+        <h1 id="page-title">Industrial<br><span>Machinepark</span></h1>
+        <p class="subtitle">Monitor machine status and manage your production floor.</p>
+      </div>
+      <div class="updated-card">
+        <span class="eyebrow">LAST UPDATED</span>
+        <time id="last-updated">—</time>
+        <span class="local-note">Demo data · saved in this browser</span>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Machine status summary">
+      <article class="metric metric-total"><span class="metric-label">TOTAL MACHINES</span><strong id="total-count">0</strong><span class="metric-foot">Registered in park</span></article>
+      <article class="metric metric-online"><span class="metric-label"><span class="status-dot online-dot"></span> ONLINE</span><strong id="online-count">0</strong><span class="metric-foot">Operational</span></article>
+      <article class="metric metric-offline"><span class="metric-label"><span class="status-dot offline-dot"></span> OFFLINE</span><strong id="offline-count">0</strong><span class="metric-foot">Requires attention</span></article>
+    </section>
+
+    <section class="machines-panel" aria-labelledby="machines-title">
+      <div class="panel-heading">
+        <div><p class="eyebrow">FLEET MANAGEMENT</p><h2 id="machines-title">Machines</h2></div>
+        <label class="search-box"><span class="sr-only">Filter machines</span><span aria-hidden="true">⌕</span><input id="filter-input" type="search" placeholder="Filter machines" autocomplete="off"></label>
+      </div>
+      <div id="storage-warning" class="notice" role="status" hidden></div>
+      <ul id="machine-list" class="machine-list" aria-live="polite"></ul>
+      <p id="empty-state" class="empty-state" hidden>No machines match your filter.</p>
+    </section>
+
+    <section class="add-panel" aria-labelledby="add-title">
+      <div class="add-copy"><p class="eyebrow">FLEET MANAGEMENT</p><h2 id="add-title">Add a machine</h2><p>Register a machine and set its initial status.</p></div>
+      <form id="add-form" class="add-form">
+        <label class="machine-name-field">Machine type<input id="machine-type" name="type" type="text" minlength="3" maxlength="20" placeholder="e.g. CNC Lathe 04" required></label>
+        <label class="toggle-field"><input id="initial-status" type="checkbox"><span class="switch" aria-hidden="true"></span><span>Start online</span></label>
+        <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add machine</button>
+      </form>
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer><span>INDUSTRIAL MACHINEPARK <span class="footer-dot">·</span> STATIC DEMO</span><span>Changes are stored locally in your browser.</span></footer>
+  </main>
+</body>
+</html>
